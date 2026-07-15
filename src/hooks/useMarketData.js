@@ -32,12 +32,11 @@ export function useMarketData(activeTab = 'industry') {
   }, [activeTab]);
 
   useEffect(() => {
+    fetchData();
+
     if (!isTrading()) {
-      setLoading(false);
       return;
     }
-
-    fetchData();
 
     const pollTimer = setInterval(fetchData, POLL_INTERVAL);
     return () => clearInterval(pollTimer);

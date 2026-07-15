@@ -8,6 +8,18 @@ export default function ReplayModal({ onClose }) {
     new Date().toISOString().slice(0, 10)
   );
 
+  const dates = [];
+  for (let i = 0; i < 5; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    dates.push(d.toISOString().slice(0, 10));
+  }
+
+  // Auto-fetch today's snapshots on open
+  React.useEffect(() => {
+    replay.fetchSnapshots(selectedDate);
+  }, []);
+
   const handleDateSelect = (date) => {
     setSelectedDate(date);
     replay.fetchSnapshots(date);
@@ -17,13 +29,6 @@ export default function ReplayModal({ onClose }) {
     replay.enterReplay(snapshot);
     onClose();
   };
-
-  const dates = [];
-  for (let i = 0; i < 5; i++) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    dates.push(d.toISOString().slice(0, 10));
-  }
 
   return (
     <div className={styles.overlay} onClick={onClose}>
