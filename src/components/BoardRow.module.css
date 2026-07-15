@@ -1,0 +1,52 @@
+.row {
+  display: grid;
+  grid-template-columns: 48px 1.5fr 1fr 1fr 1fr 0.8fr 0.8fr 1fr;
+  padding: 10px 20px;
+  font-size: 13px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.15s;
+}
+
+.row:hover {
+  background: #16213E;
+}
+
+.rank {
+  color: #999999;
+  font-weight: 500;
+}
+
+.name {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.price {
+  color: #CCCCCC;
+  font-family: 'Courier New', monospace;
+  text-align: right;
+}
+
+.changePercent {
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+  text-align: right;
+}
+
+.changeAmount {
+  font-family: 'Courier New', monospace;
+  text-align: right;
+}
+
+.count {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+}
+
+.countUp { color: #E74C3C; }
+.countDown { color: #2ECC71; }
+
+.leader {
+  color: #CCCCCC;
+}
