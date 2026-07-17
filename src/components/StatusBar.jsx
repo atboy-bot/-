@@ -1,6 +1,5 @@
 import React from 'react';
 import { useMarket } from '../context/MarketContext';
-import { getColor } from '../utils/colors';
 import styles from './StatusBar.module.css';
 
 const STATUS_LABELS = {
@@ -20,30 +19,16 @@ const STATUS_CLASSES = {
 };
 
 export default function StatusBar() {
-  const { timer, market } = useMarket();
-  const indexes = market.indexData;
+  const { timer } = useMarket();
 
   return (
-    <div>
-      <div className={styles.bar}>
-        <span className={styles.title}>A股板块看盘</span>
-        <div className={styles.right}>
-          <span className={styles.time}>{timer.timeStr}</span>
-          <span className={`${styles.status} ${STATUS_CLASSES[timer.status] || ''}`}>
-            {STATUS_LABELS[timer.status] || '—'}
-          </span>
-        </div>
-      </div>
-      <div className={styles.indexes}>
-        {indexes && indexes.map((idx, i) => (
-          <span key={i} className={styles.indexItem}>
-            {idx.name} {idx.price.toFixed(2)}
-            <span style={{ color: getColor(idx.changePercent) }}>
-              {idx.changePercent > 0 ? '+' : ''}{idx.changePercent.toFixed(2)}%
-            </span>
-          </span>
-        ))}
-        {!indexes && <span>加载指数中...</span>}
+    <div className={styles.bar}>
+      <span className={styles.title}>A股板块看盘</span>
+      <div className={styles.right}>
+        <span className={styles.time}>{timer.timeStr}</span>
+        <span className={`${styles.status} ${STATUS_CLASSES[timer.status] || ''}`}>
+          {STATUS_LABELS[timer.status] || '—'}
+        </span>
       </div>
     </div>
   );

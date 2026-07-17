@@ -1,15 +1,22 @@
 .tabBar {
   display: flex;
-  gap: 0;
+  align-items: center;
+  justify-content: space-between;
   background: #1A1A2E;
   border-bottom: 1px solid #2A2A4A;
-  padding: 0 20px;
+  padding: 0 16px;
+  min-height: 38px;
+}
+
+.tabsLeft {
+  display: flex;
+  gap: 0;
 }
 
 .tab {
-  padding: 10px 20px;
+  padding: 8px 16px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
   color: #999999;
   border-bottom: 2px solid transparent;
   transition: all 0.2s;
@@ -28,4 +35,51 @@
 .tabActive {
   color: #FFFFFF;
   border-bottom-color: #E74C3C;
+}
+
+.tabsRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.sortBtn {
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 11px;
+  color: #666666;
+  background: none;
+  border: 1px solid #333333;
+  border-radius: 3px;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.sortBtn:hover {
+  color: #CCCCCC;
+  border-color: #555555;
+}
+
+.sortActive {
+  color: #E74C3C;
+  border-color: #E74C3C;
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.rotateBtn {
+  padding: 3px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  color: #2ECC71;
+  background: none;
+  border: 1px solid #2ECC71;
+  border-radius: 3px;
+  font-family: inherit;
+  margin-left: 4px;
+  transition: all 0.15s;
+}
+
+.rotateBtn:hover {
+  background: rgba(46, 204, 113, 0.15);
 }

@@ -2,13 +2,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 20px;
+  padding: 10px 20px;
   background: #1A1A2E;
   border-bottom: 1px solid #2A2A4A;
 }
 
 .title {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: #FFFFFF;
 }
@@ -20,37 +20,19 @@
 }
 
 .time {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   color: #FFFFFF;
   font-family: 'Courier New', monospace;
 }
 
 .status {
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 4px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
 }
 
 .trading { background: rgba(46, 204, 113, 0.2); color: #2ECC71; }
 .lunch { background: rgba(241, 196, 15, 0.2); color: #F1C40F; }
 .closed { background: rgba(153, 153, 153, 0.2); color: #999999; }
-
-.indexes {
-  display: flex;
-  gap: 12px;
-  font-size: 12px;
-  width: 100%;
-  padding: 4px 20px 8px;
-  background: #0D1117;
-  color: #999999;
-}
-
-.indexItem {
-  display: flex;
-  gap: 4px;
-}
-
-.indexUp { color: #E74C3C; }
-.indexDown { color: #2ECC71; }

@@ -3,7 +3,7 @@ import { useMarket } from '../context/MarketContext';
 import BoardRow from './BoardRow';
 import styles from './BoardTable.module.css';
 
-const HEADERS = ['排名', '板块名称', '最新价', '涨跌幅', '涨跌额', '上涨', '下跌', '领涨股'];
+const HEADERS = ['排名', '板块名称', '最新价', '涨跌幅', '涨跌额', '上涨', '下跌', '领涨股', '分时走势'];
 
 export default function BoardTable() {
   const { market, replay, timer } = useMarket();

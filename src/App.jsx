@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MarketProvider } from './context/MarketContext';
 import StatusBar from './components/StatusBar';
+import IntradayChart from './components/IntradayChart';
 import TabBar from './components/TabBar';
 import BoardTable from './components/BoardTable';
 import Timeline from './components/Timeline';
@@ -13,6 +14,7 @@ function AppContent() {
   return (
     <div className={styles.app}>
       <StatusBar />
+      <IntradayChart />
       <TabBar />
       <BoardTable />
       <Timeline onShowReplay={() => setShowReplay(true)} />
