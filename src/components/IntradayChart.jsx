@@ -10,7 +10,25 @@ const PADDING = { top: 10, right: 10, bottom: 25, left: 40 };
 
 function IndexChart({ index, trend, timeLabels }) {
   const color = getColor(index.changePercent);
-  const range = useMemo(() => getChartRange(trend, 0.2), [trend]);
+  const isEmpty = !trend || trend.length < 2;
+  const range = useMemo(() => getChartRange(trend || [], 0.2), [trend]);
+
+  if (isEmpty) {
+    return (
+      <div className={styles.chartCard}>
+        <div className={styles.chartHeader}>
+          <span className={styles.indexName}>{index.name}</span>
+          <span className={styles.indexPrice}>{index.price.toFixed(2)}</span>
+          <span className={styles.indexChange} style={{ color }}>
+            {index.changePercent > 0 ? '+' : ''}{index.changePercent.toFixed(2)}%
+          </span>
+        </div>
+        <div style={{ height: CHART_HEIGHT, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666', fontSize: 12 }}>
+          暂无分时数据
+        </div>
+      </div>
+    );
+  }
 
   const toX = (i) => PADDING.left + (i / (trend.length - 1)) * (CHART_WIDTH - PADDING.left - PADDING.right);
   const toY = (v) => PADDING.top + ((range.max - v) / (range.max - range.min)) * (CHART_HEIGHT - PADDING.top - PADDING.bottom);

@@ -24,10 +24,10 @@ export function useMarketData(activeTab = 'industry') {
       const next = { ...prev };
       for (const item of data) {
         const code = item.code || item.name;
-        const history = prev[code] || [];
-        history.push(item.changePercent);
-        // 保持 ring buffer 大小
-        if (history.length > TREND_MAX) history.shift();
+        const prevHistory = prev[code] || [];
+        const history = prevHistory.length >= TREND_MAX
+          ? [...prevHistory.slice(1), item.changePercent]
+          : [...prevHistory, item.changePercent];
         next[code] = history;
       }
       return next;
